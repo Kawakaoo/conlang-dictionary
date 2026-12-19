@@ -8,15 +8,15 @@
  */
 window.CONLANG_CONFIG = {
   // Replace with your Supabase Project URL, e.g. "https://abcdefghijkl.supabase.co"
-  supabaseUrl: "https://xmhmsgtdnbwcjtqrhivt.supabase.co",
+  supabaseUrl: "https://csynbswiuximbmcoqxkj.supabase.co",
 
   // Replace with your Supabase Publishable key, e.g. "sb_publishable_..."
-  supabasePublishableKey: "sb_publishable_ukTG1S-7fqhNTZcOjs_l9w_4-p4Lnmv",
+  supabasePublishableKey: "sb_publishable_wheaMxORX46gK1PnzYWHNQ_tmZQIy_u",
 
   // Optional default branding (overridden by database `dictionary_settings` when connected)
   dictionaryTitle: "Velarion Lexicon",
   dictionarySubtitle: "A Constructed Language Reference",
 
   // Default URL for collaborator invitation redirects (defaults to current origin + pathname)
-  siteUrl: "https://xmhmsgtdnbwcjtqrhivt.supabase.co/auth/v1/.well-known/jwks.json",
+  siteUrl: "",
 };
