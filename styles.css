@@ -804,18 +804,6 @@ html, body {
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   }
 
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: min(86vw, 330px);
-    height: 100dvh;
-    z-index: 50;
-    background: var(--glass-bg-strong);
-    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  }
-
 .example-gloss {
   margin: 2px 0 0;
   font-family: var(--font-sans);
