@@ -869,7 +869,7 @@ html, body {
   }
 }
 
-/* Mobile (under 900px): keep drawer above scrim & tint only the reading area */
+/* Mobile (under 900px): keep drawer above scrim, fix taps, & tint only reading area */
 @media (max-width: 899px) {
   .sidebar {
     position: fixed;
@@ -878,8 +878,20 @@ html, body {
     bottom: 0;
     width: min(86vw, 330px);
     height: 100dvh;
-    z-index: 60;
+    z-index: 70;
+    isolation: isolate;
     background: var(--glass-bg-strong);
+    touch-action: manipulation;
+  }
+
+  .sidebar .seg-btn,
+  .sidebar .word-item,
+  .sidebar .alpha-btn,
+  .sidebar .glass-select,
+  .sidebar .link-btn {
+    position: relative;
+    z-index: 1;
+    touch-action: manipulation;
   }
 
   .workspace:has(.sidebar.open) .reader-area {
