@@ -829,43 +829,43 @@ html, body {
 }
 
 /* ==========================================================================
-   Mobile Drawer Tap Fix (Saved, Recent, Words, & Dropdowns)
+   Fix Scrim Stacking & Desktop/Mobile Sidebar Overrides
    ========================================================================== */
+
+/* Keep scrim strictly behind the open mobile sidebar and above the base shell */
 .sidebar-scrim {
+  position: fixed;
+  inset: 0;
   z-index: 40;
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  pointer-events: auto;
 }
 
-@media (max-width: 899px) {
+.sidebar-scrim.hidden {
+  pointer-events: none;
+}
+
+/* Desktop (900px and wider): show sidebar permanently & hide mobile menu buttons */
+@media (min-width: 900px) {
+  .sidebar-scrim {
+    display: none !important;
+  }
+
+  .icon-btn.mobile-only,
+  .pill-btn.mobile-only,
+  .mobile-only {
+    display: none !important;
+  }
+
   .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: min(86vw, 330px);
-    height: 100dvh;
-    z-index: 70;
-    isolation: isolate;
-    background: var(--glass-bg-strong);
-    touch-action: manipulation;
-  }
-
-  .sidebar .seg-btn,
-  .sidebar .word-item,
-  .sidebar .alpha-btn,
-  .sidebar .glass-select,
-  .sidebar .link-btn {
-    position: relative;
-    z-index: 1;
-    touch-action: manipulation;
-  }
-
-  .workspace:has(.sidebar.open) .reader-area {
-    opacity: 0.55;
-    filter: brightness(0.86);
-    transition: opacity 0.25s var(--ease), filter 0.25s var(--ease);
+    position: static;
+    transform: none;
+    display: flex;
+    width: var(--sidebar-w);
+    height: auto;
+    z-index: 2;
   }
 }
 
@@ -888,7 +888,6 @@ html, body {
     transition: opacity 0.25s var(--ease), filter 0.25s var(--ease);
   }
 }
-
 
 .inflection-table th,
 .inflection-table td {
