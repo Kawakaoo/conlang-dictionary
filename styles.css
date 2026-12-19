@@ -829,15 +829,34 @@ html, body {
 }
 
 /* ==========================================================================
-   Desktop & Mobile Sidebar Overrides
+   Fix Scrim Stacking & Desktop/Mobile Sidebar Overrides
    ========================================================================== */
+
+/* Keep scrim strictly behind the open mobile sidebar and above the base shell */
+.sidebar-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: auto;
+}
+
+.sidebar-scrim.hidden {
+  pointer-events: none;
+}
 
 /* Desktop (900px and wider): show sidebar permanently & hide mobile menu buttons */
 @media (min-width: 900px) {
+  .sidebar-scrim {
+    display: none !important;
+  }
+
   .icon-btn.mobile-only,
   .pill-btn.mobile-only,
   .mobile-only {
-    display: none;
+    display: none !important;
   }
 
   .sidebar {
@@ -846,17 +865,21 @@ html, body {
     display: flex;
     width: var(--sidebar-w);
     height: auto;
+    z-index: 2;
   }
 }
 
-/* Mobile (under 900px): keep drawer crisp and tint only the reading area */
+/* Mobile (under 900px): keep drawer above scrim & tint only the reading area */
 @media (max-width: 899px) {
   .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(86vw, 330px);
+    height: 100dvh;
+    z-index: 60;
     background: var(--glass-bg-strong);
-  }
-
-  .sidebar-scrim {
-    background: transparent;
   }
 
   .workspace:has(.sidebar.open) .reader-area {
@@ -865,6 +888,7 @@ html, body {
     transition: opacity 0.25s var(--ease), filter 0.25s var(--ease);
   }
 }
+
 
 .inflection-table th,
 .inflection-table td {
