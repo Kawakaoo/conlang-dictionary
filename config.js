@@ -10,5 +10,5 @@ window.CONLANG_CONFIG = {
   supabasePublishableKey: "sb_publishable_wheaMxORX46gK1PnzYWHNQ_tmZQIy_u",
   dictionaryTitle: "Velarion Lexicon",
   dictionarySubtitle: "A Constructed Language Reference",
-  siteUrl: "https://kawakaoo.github.io/conlang-dictionary/V",
+  siteUrl: "https://kawakaoo.github.io/conlang-dictionary/",
 };
