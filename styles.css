@@ -828,6 +828,44 @@ html, body {
   font-size: 0.96rem;
 }
 
+/* ==========================================================================
+   Desktop & Mobile Sidebar Overrides
+   ========================================================================== */
+
+/* Desktop (900px and wider): show sidebar permanently & hide mobile menu buttons */
+@media (min-width: 900px) {
+  .icon-btn.mobile-only,
+  .pill-btn.mobile-only,
+  .mobile-only {
+    display: none;
+  }
+
+  .sidebar {
+    position: static;
+    transform: none;
+    display: flex;
+    width: var(--sidebar-w);
+    height: auto;
+  }
+}
+
+/* Mobile (under 900px): keep drawer crisp and tint only the reading area */
+@media (max-width: 899px) {
+  .sidebar {
+    background: var(--glass-bg-strong);
+  }
+
+  .sidebar-scrim {
+    background: transparent;
+  }
+
+  .workspace:has(.sidebar.open) .reader-area {
+    opacity: 0.55;
+    filter: brightness(0.86);
+    transition: opacity 0.25s var(--ease), filter 0.25s var(--ease);
+  }
+}
+
 .inflection-table th,
 .inflection-table td {
   padding: 7px 10px;
