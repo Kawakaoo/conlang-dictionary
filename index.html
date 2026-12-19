@@ -1,1 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-glass="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="A scholarly constructed language dictionary inspired by macOS Dictionary, Wiktionary, and Apple Liquid Glass." />
+  <title>Velarion Lexicon — Conlang Dictionary</title>
 
+  <!-- Google Fonts: Gentium Plus (with preconnect for fast load). See README for self-hosting Gentium 7.000 WOFF2. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient Liquid Glass backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Mobile sidebar scrim -->
+  <div id="sidebar-scrim" class="sidebar-scrim hidden" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Floating Liquid Glass Toolbar -->
+    <header class="toolbar glass-panel" role="banner">
+      <div class="toolbar-left">
+        <button id="btn-toggle-sidebar" class="icon-btn mobile-only" type="button" aria-label="Toggle word index sidebar" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+        </button>
+        <div class="brand">
+          <h1 id="dict-title" class="brand-title">Velarion Lexicon</h1>
+          <p id="dict-subtitle" class="brand-subtitle">A Constructed Language Reference</p>
+        </div>
+      </div>
+
+      <div class="toolbar-center">
+        <div class="search-wrap" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search headwords, IPA, glosses, or English…"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-label="Search dictionary entries"
+            aria-autocomplete="list"
+            aria-controls="search-suggestions"
+          />
+          <button id="btn-clear-search" class="clear-search hidden" type="button" aria-label="Clear search">&times;</button>
+          <div id="search-suggestions" class="suggestions-popover glass-panel hidden" role="listbox" aria-label="Search suggestions and history"></div>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="btn-random" class="pill-btn" type="button" title="Jump to a random entry">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+          <span class="btn-label">Random</span>
+        </button>
+
+        <button id="btn-glass-toggle" class="icon-btn" type="button" title="Toggle Reduced Transparency (solid surfaces)" aria-label="Toggle reduced transparency" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <path d="M3 15l6-6 4 4 8-8"/>
+          </svg>
+        </button>
+
+        <button id="btn-theme-toggle" class="icon-btn" type="button" title="Switch light or dark appearance" aria-label="Toggle light or dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button id="btn-manage" class="pill-btn accent hidden" type="button" title="Open Dictionary Management">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span class="btn-label">Manage</span>
+        </button>
+
+        <button id="btn-auth" class="pill-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="auth-label" class="btn-label">Sign In</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Banner (Demo Mode / Private Dictionary / Auth Notice) -->
+    <div id="status-banner" class="status-banner glass-panel hidden" role="status"></div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Navigation Sidebar -->
+      <aside id="sidebar" class="sidebar glass-panel" aria-label="Dictionary navigation">
+        <div class="sidebar-header">
+          <div class="segmented-control" role="tablist" aria-label="Word lists">
+            <button class="seg-btn active" data-tab="index" role="tab" aria-selected="true" type="button">Index</button>
+            <button class="seg-btn" data-tab="favorites" role="tab" aria-selected="false" type="button">Saved</button>
+            <button class="seg-btn" data-tab="recent" role="tab" aria-selected="false" type="button">Recent</button>
+          </div>
+          <button id="btn-close-sidebar" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">&times;</button>
+        </div>
+
+        <div class="sidebar-filters">
+          <select id="filter-pos" class="glass-select" aria-label="Filter by part of speech">
+            <option value="">All parts of speech</option>
+          </select>
+          <select id="filter-category" class="glass-select" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+
+        <div id="alpha-strip" class="alpha-strip" aria-label="Alphabetical quick jump"></div>
+
+        <div class="word-count-row">
+          <span id="word-count">0 entries</span>
+          <button id="btn-reset-filters" class="link-btn hidden" type="button">Reset</button>
+        </div>
+
+        <nav id="word-list" class="word-list" aria-label="Dictionary entries"></nav>
+      </aside>
+
+      <!-- Main Reading Area -->
+      <main id="reader-area" class="reader-area" tabindex="-1">
+        <article id="entry-container" class="entry-card glass-panel-reading" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal: Authentication -->
+  <div id="modal-auth" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-auth-title">
+    <div class="modal-dialog glass-panel modal-narrow">
+      <div class="modal-header">
+        <h2 id="modal-auth-title">Account Access</h2>
+        <button class="icon-btn" data-close-modal="modal-auth" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="auth-signed-out-view" class="modal-body">
+        <p class="muted-text">Sign in with your Supabase account to edit entries or manage collaborators. Visitors do not need an account to browse public dictionaries.</p>
+        <form id="form-login" class="stack-form">
+          <label class="field">
+            <span>Email address</span>
+            <input id="login-email" type="email" required autocomplete="email" placeholder="linguist@example.com" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="pill-btn accent full-width">Sign In</button>
+          </div>
+          <div class="auth-links">
+            <button id="btn-magic-link" class="link-btn" type="button">Email me a magic sign-in link</button>
+          </div>
+        </form>
+      </div>
+      <div id="auth-signed-in-view" class="modal-body hidden">
+        <div class="account-summary">
+          <div>
+            <p class="muted-text small">Signed in as</p>
+            <p id="account-email" class="strong-text"></p>
+          </div>
+          <span id="account-role-badge" class="badge"></span>
+        </div>
+        <form id="form-set-password" class="stack-form hidden">
+          <p class="muted-text small">Welcome! Set a password for your invited collaborator account.</p>
+          <label class="field">
+            <span>New password (min 8 characters)</span>
+            <input id="new-password-input" type="password" minlength="8" required autocomplete="new-password" />
+          </label>
+          <button type="submit" class="pill-btn accent full-width">Save Password</button>
+        </form>
+        <div class="form-actions">
+          <button id="btn-sign-out" class="pill-btn danger-outline full-width" type="button">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Dictionary Management Hub -->
+  <div id="modal-manage" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-manage-title">
+    <div class="modal-dialog glass-panel modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-manage-title">Dictionary Studio</h2>
+          <p id="manage-role-subtitle" class="muted-text small"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-manage" type="button" aria-label="Close studio">&times;</button>
+      </div>
+
+      <div class="studio-tabs" role="tablist">
+        <button class="studio-tab active" data-studio-tab="entries" role="tab" type="button">Entries</button>
+        <button class="studio-tab" data-studio-tab="editor" role="tab" type="button">Entry Editor</button>
+        <button class="studio-tab" data-studio-tab="collaborators" role="tab" type="button">Collaborators</button>
+        <button class="studio-tab" data-studio-tab="data" role="tab" type="button">Import / Export</button>
+        <button class="studio-tab" data-studio-tab="settings" role="tab" type="button">Settings</button>
+      </div>
+
+      <div class="modal-body studio-body">
+        <!-- Tab 1: Entries list -->
+        <section id="studio-panel-entries" class="studio-panel">
+          <div class="studio-toolbar">
+            <input id="manage-search" class="glass-input" type="search" placeholder="Filter entries in studio…" aria-label="Filter managed entries" />
+            <button id="btn-new-entry" class="pill-btn accent" type="button">+ New Entry</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Headword</th>
+                  <th>IPA</th>
+                  <th>Part of Speech</th>
+                  <th>Primary Gloss</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="manage-entries-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 2: Organized Entry Editor with Preview -->
+        <section id="studio-panel-editor" class="studio-panel hidden">
+          <div class="editor-subtabs" role="tablist">
+            <button class="subtab active" data-editor-sec="core" type="button">Core</button>
+            <button class="subtab" data-editor-sec="senses" type="button">Senses &amp; Examples</button>
+            <button class="subtab" data-editor-sec="grammar" type="button">Grammar &amp; Forms</button>
+            <button class="subtab" data-editor-sec="etymology" type="button">Morphology &amp; Etymology</button>
+            <button class="subtab" data-editor-sec="relations" type="button">Relations &amp; Notes</button>
+            <button class="subtab" data-editor-sec="preview" type="button">Preview</button>
+          </div>
+
+          <form id="form-entry" class="editor-form">
+            <input type="hidden" id="entry-id" />
+
+            <div class="editor-sec" data-sec="core">
+              <div class="grid-2">
+                <label class="field">
+                  <span>Headword *</span>
+                  <input id="ed-headword" class="font-gentium" type="text" required placeholder="e.g. kálenor" />
+                </label>
+                <label class="field">
+                  <span>Part of Speech *</span>
+                  <input id="ed-pos" type="text" required placeholder="e.g. Noun, Verb, Adjective" list="pos-datalist" />
+                  <datalist id="pos-datalist">
+                    <option value="Noun"></option>
+                    <option value="Verb"></option>
+                    <option value="Adjective"></option>
+                    <option value="Adverb"></option>
+                    <option value="Pronoun"></option>
+                    <option value="Preposition"></option>
+                    <option value="Postposition"></option>
+                    <option value="Conjunction"></option>
+                    <option value="Particle"></option>
+                    <option value="Interjection"></option>
+                    <option value="Affix"></option>
+                  </datalist>
+                </label>
+                <label class="field">
+                  <span>IPA Pronunciation</span>
+                  <input id="ed-ipa" class="font-gentium" type="text" placeholder="e.g. /ˈkaː.lɛ.nɔɾ/" />
+                </label>
+                <label class="field">
+                  <span>Phonemic Transcription</span>
+                  <input id="ed-phonemic" class="font-gentium" type="text" placeholder="e.g. /kaːlenɔɾ/" />
+                </label>
+                <label class="field">
+                  <span>Phonetic Transcription</span>
+                  <input id="ed-phonetic" class="font-gentium" type="text" placeholder="e.g. [ˈkʰaː.lɛ.nɔɾ̥]" />
+                </label>
+                <label class="field">
+                  <span>Short Gloss (summary)</span>
+                  <input id="ed-gloss" class="font-gentium" type="text" placeholder="e.g. dawn starlight" />
+                </label>
+                <label class="field">
+                  <span>Categories / Tags (comma-separated)</span>
+                  <input id="ed-tags" type="text" placeholder="e.g. astronomy, poetic, core" />
+                </label>
+                <label class="field">
+                  <span>Dialect / Register</span>
+                  <input id="ed-dialect" type="text" placeholder="e.g. High Velarion, Archaic" />
+                </label>
+              </div>
+              <label class="checkbox-row">
+                <input id="ed-published" type="checkbox" checked />
+                <span>Published (visible in dictionary reader)</span>
+              </label>
+            </div>
+
+            <div class="editor-sec hidden" data-sec="senses">
+              <div class="section-head-row">
+                <p class="muted-text small">Add multiple senses. Each sense supports its own English definition, register label, gloss, and example sentences.</p>
+                <button id="btn-add-sense" class="pill-btn" type="button">+ Add Sense</button>
+              </div>
+              <div id="senses-list" class="dynamic-list"></div>
+            </div>
+
+            <div class="editor-sec hidden" data-sec="grammar">
+              <div class="grid-2">
+                <label class="field">
+                  <span>Grammatical Gender / Noun Class</span>
+                  <input id="ed-gender" type="text" placeholder="e.g. Animate, Inanimate, Celestial" />
+                </label>
+                <label class="field">
+                  <span>Grammatical Notes (valency, animacy, aspect)</span>
+                  <input id="ed-gram-notes" class="font-gentium" type="text" placeholder="e.g. Triggers soft mutation on following adjective" />
+                </label>
+              </div>
+              <div class="section-head-row">
+                <p class="muted-text small">Noun Cases / Adjective Declensions / Verb Conjugations / Inflectional Forms</p>
+                <button id="btn-add-form" class="pill-btn" type="button">+ Add Form</button>
+              </div>
+              <div id="forms-list" class="dynamic-list"></div>
+            </div>
+
+            <div class="editor-sec hidden" data-sec="etymology">
+              <div class="grid-2">
+                <label class="field">
+                  <span>Morphological Decomposition</span>
+                  <input id="ed-morphology" class="font-gentium" type="text" placeholder="e.g. kál- + -en- + -or" />
+                </label>
+                <label class="field">
+                  <span>Roots &amp; Affixes (comma-separated)</span>
+                  <input id="ed-roots" class="font-gentium" type="text" placeholder="e.g. kál-, -en-, -or" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Etymology</span>
+                <textarea id="ed-etymology" class="font-gentium" rows="4" placeholder="Historical derivation, proto-forms, loanword origins, cognates…"></textarea>
+              </label>
+              <label class="field">
+                <span>Derivational Relationships (comma-separated)</span>
+                <input id="ed-derived" class="font-gentium" type="text" placeholder="e.g. kálenora (v.), kálith (adj.)" />
+              </label>
+            </div>
+
+            <div class="editor-sec hidden" data-sec="relations">
+              <div class="grid-2">
+                <label class="field">
+                  <span>Synonyms (comma-separated)</span>
+                  <input id="ed-synonyms" class="font-gentium" type="text" placeholder="e.g. síren, aulë" />
+                </label>
+                <label class="field">
+                  <span>Antonyms (comma-separated)</span>
+                  <input id="ed-antonyms" class="font-gentium" type="text" placeholder="e.g. móren" />
+                </label>
+                <label class="field full-span">
+                  <span>Related Words (comma-separated)</span>
+                  <input id="ed-related" class="font-gentium" type="text" placeholder="e.g. vénas, sárë" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Usage Notes</span>
+                <textarea id="ed-usage" class="font-gentium" rows="3" placeholder="Pragmatic usage, register warnings, collocations…"></textarea>
+              </label>
+              <label class="field">
+                <span>Linguistic Notes</span>
+                <textarea id="ed-notes" class="font-gentium" rows="3" placeholder="Phonological exceptions, historical sound changes, scholar commentary…"></textarea>
+              </label>
+            </div>
+
+            <div class="editor-sec hidden" data-sec="preview">
+              <div id="editor-preview-card" class="entry-card preview-frame"></div>
+            </div>
+
+            <div class="editor-footer">
+              <button id="btn-cancel-edit" class="pill-btn" type="button">Cancel</button>
+              <button id="btn-delete-entry" class="pill-btn danger-outline hidden" type="button">Delete Entry</button>
+              <button id="btn-save-entry" class="pill-btn accent" type="submit">Save Entry</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Tab 3: Collaborators (Owner-only controls) -->
+        <section id="studio-panel-collaborators" class="studio-panel hidden">
+          <div id="collab-owner-only-note" class="notice-box hidden">
+            Only the dictionary <strong>Owner</strong> can invite collaborators, change roles, or revoke access.
+          </div>
+          <form id="form-invite-collab" class="invite-row">
+            <input id="invite-email" class="glass-input" type="email" required placeholder="collaborator@example.com" aria-label="Collaborator email" />
+            <select id="invite-role" class="glass-select" aria-label="Collaborator role">
+              <option value="editor">Editor (create &amp; edit entries)</option>
+              <option value="viewer">Viewer (read-only studio access)</option>
+            </select>
+            <button type="submit" class="pill-btn accent">Invite</button>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Added</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="collaborators-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 4: Import / Export & Backup -->
+        <section id="studio-panel-data" class="studio-panel hidden">
+          <div class="data-cards">
+            <div class="data-card">
+              <h3>Export Entries</h3>
+              <p class="muted-text small">Download all dictionary entries as structured JSON (for backup &amp; round-tripping) or UTF-8 BOM CSV (safe for Excel &amp; Sheets, with formula-injection protection).</p>
+              <div class="btn-row">
+                <button id="btn-export-json" class="pill-btn accent" type="button">Export JSON</button>
+                <button id="btn-export-csv" class="pill-btn" type="button">Export CSV</button>
+              </div>
+            </div>
+            <div class="data-card">
+              <h3>Import / Restore JSON</h3>
+              <p class="muted-text small">Upload a JSON backup file exported from this dictionary. Entries are validated before import; you can merge or clear the staged batch.</p>
+              <input id="import-file-input" type="file" accept=".json,application/json" />
+              <div id="import-validation-log" class="validation-log hidden"></div>
+              <div class="btn-row">
+                <button id="btn-import-merge" class="pill-btn accent hidden" type="button">Import &amp; Merge</button>
+                <button id="btn-import-clear" class="pill-btn hidden" type="button">Clear</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 5: Dictionary Settings -->
+        <section id="studio-panel-settings" class="studio-panel hidden">
+          <form id="form-settings" class="stack-form">
+            <div class="grid-2">
+              <label class="field">
+                <span>Dictionary Title</span>
+                <input id="set-title" type="text" required />
+              </label>
+              <label class="field">
+                <span>Dictionary Subtitle</span>
+                <input id="set-subtitle" type="text" />
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input id="set-public" type="checkbox" checked />
+              <span>Public Viewing Enabled (uncheck to make the dictionary private to Owner &amp; Collaborators only)</span>
+            </label>
+            <div class="form-actions">
+              <button id="btn-save-settings" type="submit" class="pill-btn accent">Save Settings</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog glass-panel modal-narrow">
+      <div class="modal-header">
+        <h2 id="confirm-title">Confirm Action</h2>
+        <button class="icon-btn" data-close-modal="modal-confirm" type="button" aria-label="Cancel">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message"></p>
+        <div class="editor-footer">
+          <button id="btn-confirm-cancel" class="pill-btn" type="button">Cancel</button>
+          <button id="btn-confirm-ok" class="pill-btn danger" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
