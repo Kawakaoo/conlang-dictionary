@@ -18,5 +18,5 @@ window.CONLANG_CONFIG = {
   dictionarySubtitle: "A Constructed Language Reference",
 
   // Default URL for collaborator invitation redirects (defaults to current origin + pathname)
-  siteUrl: "https://kawakaoo.github.io/conlang-dictionary/invite/",
+  siteUrl: "https://xmhmsgtdnbwcjtqrhivt.supabase.co/auth/v1/.well-known/jwks.json",
 };
