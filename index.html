@@ -18,6 +18,13 @@
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+  </script>
 <body>
   <!-- Subtle ambient Liquid Glass backdrop -->
   <div class="ambient-backdrop" aria-hidden="true">
